@@ -2,15 +2,17 @@ const express = require("express");
 const app = express();
 //Defined the first express function that is to be executed.
 app.use(nextMiddleware1);
-app.use(middleware2);
+
 
 function nextMiddleware1(req, res, next) {
   console.log("I am a middleware");
   next();
 }
-function middleware2(req, res, next) {
-  console.log("Wo cai Beijing");
-  next();
+
+function errorHandler(err, req, res, next){
+    if(err){
+        res.send('<h1>There was an error, please try again.</h1>')
+    }
 }
 
 function standardExpressCallback(req, res, next) {
